@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Token Radar · model radar-2 · snapshot <span id="asof">—</span></p>
+    <h1>Which protocol is worth farming next?</h1>
+    <p class="lede">Every protocol in the snapshot that records no token — and is not a wrapped,
+    staked or bridged product of a token that already trades — ranked by what its launch
+    would be worth if its record stayed as it is. Click any row for the farm plan.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="model" aria-label="How the value is worked out">
+    <h2>How the implied value is worked out</h2>
+    <p class="formula">implied value = TVL × 0.25 × (1 + clamped 7-day change × 0.6) × maturity</p>
+    <p>TVL is the assets already trusting the protocol. The 7-day change is clamped to
+    −60%…+120% so one wild week cannot swamp size. Maturity is 0.55 + up to 0.45 for up to
+    three years listed with no token recorded — a long, steady record prices higher than a
+    listing from last month. Nothing here is a hardcoded list of names: the same formula
+    scores every row, and each row's detail view shows its own arithmetic. This is the
+    entry's own claim, never a prediction that a token will be issued, or when.</p>
+  </section>
+
+  <section class="controls" aria-label="Filter and sort the board">
+    <label>Search <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label>Scope <select id="scope">
+      <option value="">Whole board</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="early">Early candidates only</option>
+    </select></label>
+    <label>Sort by <select id="sort">
+      <option value="value">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day change</option>
+      <option value="age">Age (oldest first)</option>
+      <option value="name">Name A–Z</option>
+    </select></label>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="detail" class="detail" hidden aria-label="Protocol detail"></section>
+
+  <section aria-label="Ranked board">
+    <table class="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7-day</th><th class="num">Age</th>
+        <th class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="boardnote"></p>
+  </section>
+
+  <section aria-label="Already trading">
+    <h2>Already trading — kept apart, for comparison</h2>
+    <p>These protocols record a token that already trades, so the board does not rank them.
+    Their market cap is the market's own value, not this model's. If a launch candidate
+    above ever issues a token, this is the scale its implied value should be judged against.</p>
+    <table class="board live">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+      <th class="num">Market cap</th><th class="num">7-day</th></tr></thead>
+      <tbody id="live"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p><strong>Reading the record honestly.</strong> “Records no token” means the snapshot's
+    DefiLlama record carries no token — it is not proof a protocol has none. Wrapped, staked
+    and bridged products of tokens that already trade are left out of the board for the same
+    reason: they are not launches waiting to happen. Source: DefiLlama protocols snapshot,
+    <span id="source">—</span>. Floor for the watchlist: $50,000,000 TVL.</p>
+    <p class="fine">Token Radar · built from a sealed snapshot · no network, no tracking, no prices fetched live.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
